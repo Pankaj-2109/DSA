@@ -1,26 +1,24 @@
+
 class Solution {
-    static boolean solve(String s, int index, List<String> wordDict, Boolean[] dp) {
-        if (index == s.length()) {
-            return true;
-        }
+    public boolean wordBreak(String s, List<String> wordDict) {
+        int n = s.length();
 
-        if (dp[index] != null) {
-            return dp[index];
-        }
+        boolean dp[] = new boolean[n + 1];
 
-        for (int i = index + 1; i <= s.length(); i++) {
-            String word = s.substring(index, i);
+        HashSet<String> set = new HashSet<>(wordDict);
 
-            if (wordDict.contains(word) && solve(s, i, wordDict, dp)) {
-                return dp[index] = true;
+        dp[0] = true; // empty string
+
+        for (int i = 1; i <= n; i++) {
+            for (int j = 0; j < i; j++) {
+
+                if (dp[j] && set.contains(s.substring(j, i))) {
+                    dp[i] = true;
+                    break;
+                }
             }
         }
 
-        return dp[index] = false;
-    }
-
-    public boolean wordBreak(String s, List<String> wordDict) {
-        Boolean[] dp = new Boolean[s.length()];
-        return solve(s, 0, wordDict, dp);
+        return dp[n];
     }
 }

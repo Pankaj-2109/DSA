@@ -1,25 +1,22 @@
 class Solution {
     public int arrangeCoins(int n) {
-        int c=0;
-        int cnt=0;
-        int k=n;
-        if(n==1){
-            return 1;
-        }
-        
-        for(int i=1;i<n;i++){
-            if(k-i>= 0){
-                k-=i;
-                cnt++;
+        long low = 0, high = n;
+
+        while (low <= high) {
+            long mid = low + (high - low) / 2;
+            long coins = mid * (mid + 1) / 2;
+
+            if (coins == n) {
+                return (int) mid;
+            } 
+            else if (coins < n) {
+                low = mid + 1;
+            } 
+            else {
+                high = mid - 1;
             }
-            else{
-                break;
-
-            }
-
-
         }
-        return cnt;
-        
+
+        return (int) high;
     }
 }
